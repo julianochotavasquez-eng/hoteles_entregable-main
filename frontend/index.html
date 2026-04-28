@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex h-screen">
+
+    <aside class="w-64 bg-white border-r border-gray-200 p-6">
+        <h1 class="text-xl font-bold mb-8">Dashboard Hotel</h1>
+        <nav class="space-y-4">
+            <a href="#" class="block text-gray-600 hover:text-blue-600">Inicio</a>
+            <a href="#" class="block text-blue-600 font-semibold">Reportes</a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold">Registro de Huéspedes</h2>
+            <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">REGISTRAR</button>
+        </div>
+
+        <div class="bg-white shadow rounded-lg overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-gray-800 text-white">
+                    <tr>
+                        <th class="p-4">ID</th>
+                        <th class="p-4">Nombre</th>
+                        <th class="p-4">Habitación</th>
+                        <th class="p-4">Check-in</th>
+                        <th class="p-4">Check-out</th>
+                        <th class="p-4">Opciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-cuerpo" class="divide-y divide-gray-200">
+                    </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        // 1. Datos iniciales
+        let huespedes = [
+            { id: 101, nombre: "ZEZTZ", habitacion: "Suite 077", checkIn: "2026-04-18", checkOut: "2026-04-20" },
+            { id: 102, nombre: "DRIVE", habitacion: "Simple 105", checkIn: "2026-04-19", checkOut: "2026-04-21" },
+            { id: 103, nombre: "GAVV", habitacion: "Simple 054", checkIn: "2026-04-20", checkOut: "2026-04-22" },
+            { id: 104, nombre: "DOUBLE", habitacion: "Simple 011", checkIn: "2026-04-21", checkOut: "2026-04-23" },
+             { id: 105, nombre: "FOURZE", habitacion: "Simple 035", checkIn: "2026-04-22", checkOut: "2026-04-21" }
+        ];
+
+        // 2. Función para renderizar (dibujar) la tabla
+        function renderizarTabla() {
+            const tbody = document.getElementById('tabla-cuerpo');
+            tbody.innerHTML = ''; 
+
+            huespedes.forEach(h => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-4">${h.id}</td>
+                        <td class="p-4">${h.nombre}</td>
+                        <td class="p-4">${h.habitacion}</td>
+                        <td class="p-4">${h.checkIn}</td>
+                        <td class="p-4">${h.checkOut}</td>
+                        <td class="p-4 space-x-2">
+                            <button onclick="editarHuesped(${h.id})" class="text-blue-500 hover:underline">Editar</button>
+                            <button onclick="eliminarHuesped(${h.id})" class="text-red-500 hover:underline">Eliminar</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // 3. Función Eliminar
+        function eliminarHuesped(id) {
+            if (confirm("¿Estás seguro de que deseas eliminar este registro?")) {
+                huespedes = huespedes.filter(h => h.id !== id);
+                renderizarTabla();
+            }
+        }
+
+        // 4. Función Editar (Actualizada para incluir todos los campos)
+        function editarHuesped(id) {
+            const huesped = huespedes.find(h => h.id === id);
+            
+            // Pedimos los nuevos valores
+            const nuevoNombre = prompt("Editar nombre del huésped:", huesped.nombre);
+            const nuevaHabitacion = prompt("Editar habitación:", huesped.habitacion);
+            const nuevoCheckIn = prompt("Editar Check-in (AAAA-MM-DD):", huesped.checkIn);
+            const nuevoCheckOut = prompt("Editar Check-out (AAAA-MM-DD):", huesped.checkOut);
+            
+            // Validamos que el usuario no haya cancelado los prompts (que no sean null)
+            if (nuevoNombre !== null) huesped.nombre = nuevoNombre;
+            if (nuevaHabitacion !== null) huesped.habitacion = nuevaHabitacion;
+            if (nuevoCheckIn !== null) huesped.checkIn = nuevoCheckIn;
+            if (nuevoCheckOut !== null) huesped.checkOut = nuevoCheckOut;
+
+            renderizarTabla();
+        }
+
+        // Inicializar la tabla al cargar la página
+        renderizarTabla();
+    </script>
+</body>
+</html>
